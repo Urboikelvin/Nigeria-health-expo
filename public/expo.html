@@ -545,6 +545,29 @@ summary{font-size:17px;line-height:1.5}
 .aud-card::before{display:none}
 .aud-body{padding:clamp(28px,4vw,48px)}
 @media(max-width:767px){.hero-meta{max-width:none}.hero-meta>div:nth-child(2){padding-left:14px}}
+/* dropdown navigation */
+.nav{align-items:center}
+.nav .dd{position:relative}
+.nav .dd-btn{font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;padding:10px;border:0;border-radius:4px;background:none;color:var(--ink-2);cursor:pointer;transition:.2s}
+.nav .dd-btn:hover,.nav .dd.open .dd-btn,.nav .dd-btn.active{color:var(--ink);background:var(--soft)}
+.nav .dd-btn svg{transition:transform .2s}
+.nav .dd.open .dd-btn svg{transform:rotate(180deg)}
+.nav .dd-panel{display:none;position:absolute;top:100%;left:0;margin-top:8px;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(10,42,69,.16);padding:8px;z-index:120}
+.nav .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.nav .dd.open .dd-panel{display:block}
+.nav .dd-panel a{display:block;padding:11px 14px;border-radius:6px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.nav .dd-panel a:hover,.nav .dd-panel a:focus-visible{background:var(--soft);color:var(--green-d)}
+.nav .dd:nth-last-of-type(1) .dd-panel{left:auto;right:0}
+.mnav .m-btn{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 4px;font:inherit;font-size:24px;font-weight:700;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;text-align:left}
+.mnav .m-btn svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.mnav .m-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.mnav .m-btn[aria-expanded=true]{border-bottom-color:transparent}
+.mnav .m-sub{display:none;padding:0 0 8px 14px;border-bottom:1px solid var(--line)}
+.mnav .m-sub.open{display:block}
+.mnav .m-sub a{display:block;padding:12px 4px;font-size:18px;font-weight:600;color:var(--ink-2);border-bottom:0}
+.mnav .m-sub a:active{color:var(--green-d)}
+html{scroll-padding-top:136px}
+@media(max-width:1079px){html{scroll-padding-top:116px}}
 </style>
 <link rel="icon" href="/favicon.ico">
 </head>
@@ -577,7 +600,15 @@ summary{font-size:17px;line-height:1.5}
       </span>
     </div>
     <nav class="nav" aria-label="Main">
-      <a href="#about">About</a><a href="#sectors">Exhibition</a><a href="#programme">Conference</a><a href="#exhibit">Exhibit</a><a href="#venue">Venue</a><a href="#contact">Contact</a>
+      <div class="dd" data-sections="about"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd0">About<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" id="dd0"><a href="#about">About Nigeria Health Expo</a><a href="#vision">Our Vision</a><a href="#mission">Our Mission</a><a href="#why-choose">Why Choose Us</a></div></div>
+      <div class="dd" data-sections="sectors offer exhibit faq"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd1">Exhibition<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" id="dd1"><a href="#sectors">Exhibition Categories</a><a href="#offer">What We Offer</a><a href="#exhibitor-registration">Exhibitor Registration</a><a href="#sponsorship">Sponsorship Opportunities</a><a href="#faq">Exhibition FAQs</a></div></div>
+      <div class="dd" data-sections="programme"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd2">Conference<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" id="dd2"><a href="#programme">Conference Overview</a><a href="#tracks">Conference Tracks</a><a href="#sessions">Sessions &amp; Speakers</a><a href="#schedule">Conference Schedule</a></div></div>
+      <div class="dd" data-sections="why"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd3">Why Nigeria Expo<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel" id="dd3"><a href="#why-attend">Why Attend</a><a href="#why-exhibit">Why Exhibit with Us</a></div></div>
+      <a href="#venue">Venue</a><a href="#contact">Contact</a>
     </nav>
     <div class="hdr-cta">
       <a href="#register" data-tab="attend" class="btn btn-sm btn-dark">Register now</a>
@@ -586,7 +617,15 @@ summary{font-size:17px;line-height:1.5}
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
-  <a href="#about">About</a><a href="#sectors">Exhibition</a><a href="#programme">Conference</a><a href="#exhibit">Exhibit</a><a href="#venue">Venue</a><a href="#contact">Contact</a><a href="#faq">FAQ</a>
+  <button type="button" class="m-btn" aria-expanded="false" aria-controls="m0">About<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="m-sub" id="m0"><a href="#about">About Nigeria Health Expo</a><a href="#vision">Our Vision</a><a href="#mission">Our Mission</a><a href="#why-choose">Why Choose Us</a></div>
+  <button type="button" class="m-btn" aria-expanded="false" aria-controls="m1">Exhibition<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="m-sub" id="m1"><a href="#sectors">Exhibition Categories</a><a href="#offer">What We Offer</a><a href="#exhibitor-registration">Exhibitor Registration</a><a href="#sponsorship">Sponsorship Opportunities</a><a href="#faq">Exhibition FAQs</a></div>
+  <button type="button" class="m-btn" aria-expanded="false" aria-controls="m2">Conference<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="m-sub" id="m2"><a href="#programme">Conference Overview</a><a href="#tracks">Conference Tracks</a><a href="#sessions">Sessions &amp; Speakers</a><a href="#schedule">Conference Schedule</a></div>
+  <button type="button" class="m-btn" aria-expanded="false" aria-controls="m3">Why Nigeria Expo<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="m-sub" id="m3"><a href="#why-attend">Why Attend</a><a href="#why-exhibit">Why Exhibit with Us</a></div>
+  <a href="#venue">Venue</a><a href="#contact">Contact</a>
   <a href="#register" data-tab="attend" class="btn btn-green">Register now</a>
 </nav>
 
@@ -629,9 +668,9 @@ summary{font-size:17px;line-height:1.5}
         <h2 class="h2" style="margin:16px 0 20px">A platform for knowledge, <span class="serif">networking</span> and business.</h2>
         <p class="lead">Nigeria Health Expo is a premier healthcare exhibition and conference company that brings together healthcare professionals, medical practitioners, and industry experts from Nigeria and around the world.</p>
         <div class="vm">
-          <div><h3>Our vision</h3><p>To become the leading healthcare exhibition and conference company in West Africa, promoting innovation, excellence, and partnerships in the healthcare industry.</p></div>
-          <div><h3>Our mission</h3><p>To provide a platform for healthcare professionals, medical practitioners, and industry experts to share knowledge, showcase innovations, and explore business opportunities in the healthcare sector.</p></div>
-          <div><h3>Why choose us</h3><p>Experience the ultimate healthcare event in Nigeria.</p></div>
+          <div id="vision"><h3>Our vision</h3><p>To become the leading healthcare exhibition and conference company in West Africa, promoting innovation, excellence, and partnerships in the healthcare industry.</p></div>
+          <div id="mission"><h3>Our mission</h3><p>To provide a platform for healthcare professionals, medical practitioners, and industry experts to share knowledge, showcase innovations, and explore business opportunities in the healthcare sector.</p></div>
+          <div id="why-choose"><h3>Why choose us</h3><p>Experience the ultimate healthcare event in Nigeria.</p></div>
         </div>
         <a href="#register" data-tab="attend" class="btn btn-green">Register now <svg><use href="#i-arrow"/></svg></a>
       </div>
@@ -676,7 +715,7 @@ summary{font-size:17px;line-height:1.5}
       <div><span class="eyebrow">Why Nigeria Health Expo</span><h2 class="h2">Built for buyers. <span class="serif">Built for brands.</span></h2></div>
     </div>
     <div class="aud">
-      <div class="aud-card rv">
+      <div class="aud-card rv" id="why-attend">
         <div class="aud-body"><span class="tag">Visitors</span><h3>Why attend</h3>
           <ul class="aud-list">
             <li><b>Learning opportunities.</b> Learn from international and local experts on the latest trends and innovations in healthcare.</li>
@@ -687,7 +726,7 @@ summary{font-size:17px;line-height:1.5}
           </ul>
           <a href="#register" data-tab="attend" class="btn btn-lime">Register now <svg><use href="#i-arrow"/></svg></a></div>
       </div>
-      <div class="aud-card ex rv d1">
+      <div class="aud-card ex rv d1" id="why-exhibit">
         <div class="aud-body"><span class="tag">Exhibitors</span><h3>Why exhibit with us</h3>
           <ul class="aud-list">
             <li><b>Targeted audience.</b> Reach 10,000+ healthcare professionals, including doctors, nurses, hospital administrators, and procurement officers.</li>
@@ -708,7 +747,7 @@ summary{font-size:17px;line-height:1.5}
       <div><span class="eyebrow">Conference</span><h2 class="h2">Ideas that move <span class="serif">care forward.</span></h2></div>
       <p class="lead">Join us for insightful sessions on the latest trends and innovations in healthcare.</p>
     </div>
-    <p class="eyebrow rv" style="margin-bottom:20px">Conference tracks</p>
+    <p class="eyebrow rv" id="tracks" style="margin-bottom:20px">Conference tracks</p>
     <div class="tracks rv">
       <div class="track"><span class="n">01</span><h3>Healthcare innovation</h3></div>
       <div class="track"><span class="n">02</span><h3>Medical technology</h3></div>
@@ -716,13 +755,13 @@ summary{font-size:17px;line-height:1.5}
       <div class="track"><span class="n">04</span><h3>Clinical research</h3></div>
       <div class="track"><span class="n">05</span><h3>Digital health</h3></div>
     </div>
-    <div class="fmt rv">
+    <div class="fmt rv" id="sessions">
       <div><h3>Keynote speakers</h3><p>Confirmed keynote speakers will be announced soon. Stay tuned!</p></div>
       <div><h3>Panel discussions</h3><p>Join our panel discussions on the latest trends and innovations in healthcare.</p></div>
       <div><h3>Workshops</h3><p>Hands-on workshops and training sessions will be available. Topics will be announced soon.</p></div>
       <div><h3>Breakout sessions</h3><p>Explore breakout sessions on various topics, including medical specialties and healthcare management.</p></div>
     </div>
-    <div class="notice rv"><svg><use href="#i-clock"/></svg><p><b>Conference schedule coming soon.</b> The schedule for Nigeria Health Expo 2027 is currently being finalized. Check back soon for updates on keynote speakers, panel discussions, workshops, and breakout sessions, or follow us on social media to stay informed.</p></div>
+    <div class="notice rv" id="schedule"><svg><use href="#i-clock"/></svg><p><b>Conference schedule coming soon.</b> The schedule for Nigeria Health Expo 2027 is currently being finalized. Check back soon for updates on keynote speakers, panel discussions, workshops, and breakout sessions, or follow us on social media to stay informed.</p></div>
   </div>
 </section>
 
@@ -743,8 +782,8 @@ summary{font-size:17px;line-height:1.5}
       <p class="lead">Showcase your products and services to a targeted audience of healthcare professionals and decision-makers.</p>
     </div>
     <div class="pk-grid two">
-      <div class="pk rv"><h3>Exhibitor registration</h3><p>Ready to exhibit? Register now and showcase your products and services to a targeted audience of healthcare professionals and decision-makers.</p><div style="margin-top:28px"><a href="#register" data-tab="exhibit" class="btn btn-dark">Exhibit with us <svg><use href="#i-arrow"/></svg></a></div></div>
-      <div class="pk feat rv d1"><h3>Sponsorship opportunities</h3><p>Partner with us and reach a wider audience. Explore our sponsorship packages and benefits.</p><div style="margin-top:28px"><a href="#register" data-tab="exhibit" class="btn btn-lime">Talk to us <svg><use href="#i-arrow"/></svg></a></div></div>
+      <div class="pk rv" id="exhibitor-registration"><h3>Exhibitor registration</h3><p>Ready to exhibit? Register now and showcase your products and services to a targeted audience of healthcare professionals and decision-makers.</p><div style="margin-top:28px"><a href="#register" data-tab="exhibit" class="btn btn-dark">Exhibit with us <svg><use href="#i-arrow"/></svg></a></div></div>
+      <div class="pk feat rv d1" id="sponsorship"><h3>Sponsorship opportunities</h3><p>Partner with us and reach a wider audience. Explore our sponsorship packages and benefits.</p><div style="margin-top:28px"><a href="#register" data-tab="exhibit" class="btn btn-lime">Talk to us <svg><use href="#i-arrow"/></svg></a></div></div>
     </div>
   </div>
 </section>
@@ -919,13 +958,43 @@ summary{font-size:17px;line-height:1.5}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){closeMenu();bg.focus()}});
   window.addEventListener('resize',function(){if(window.innerWidth>=1080)closeMenu();else positionMenu()});
 
+  // dropdown menus (desktop): open on click or hover, close on outside click / Esc / focus leaving
+  var dds=[].slice.call(document.querySelectorAll('.nav .dd')), hoverT;
+  var canHover=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
+  function setDD(d,o){dds.forEach(function(x){if(x!==d||!o){x.classList.remove('open');x.querySelector('.dd-btn').setAttribute('aria-expanded','false')}});if(o){d.classList.add('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','true')}}
+  dds.forEach(function(d){
+    var b=d.querySelector('.dd-btn');
+    b.addEventListener('click',function(){setDD(d,canHover?true:!d.classList.contains('open'))});
+    if(canHover){
+      d.addEventListener('mouseenter',function(){clearTimeout(hoverT);setDD(d,true)});
+      d.addEventListener('mouseleave',function(){hoverT=setTimeout(function(){setDD(d,false)},160)});
+    }
+    d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget))setDD(d,false)});
+    d.querySelectorAll('.dd-panel a').forEach(function(a){a.addEventListener('click',function(){setDD(d,false);if(document.activeElement)document.activeElement.blur()})});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav .dd'))setDD(null,false)});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=dds.filter(function(d){return d.classList.contains('open')})[0];if(o){setDD(o,false);o.querySelector('.dd-btn').focus()}});
+
+  // mobile menu accordions: one section open at a time
+  document.querySelectorAll('.mnav .m-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var sub=document.getElementById(b.getAttribute('aria-controls')), o=!sub.classList.contains('open');
+      document.querySelectorAll('.mnav .m-sub.open').forEach(function(x){x.classList.remove('open');document.querySelector('[aria-controls="'+x.id+'"]').setAttribute('aria-expanded','false')});
+      sub.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));
+    });
+  });
+
   // sticky mobile cta bar
   var mcta=document.getElementById('mcta');
   function ctaTick(){var on=window.innerWidth<768&&window.scrollY>640;mcta.classList.toggle('armed',on);document.body.classList.toggle('mcta-on',on)}
   window.addEventListener('scroll',ctaTick,{passive:true});window.addEventListener('resize',ctaTick);ctaTick();
 
   // scrollspy nav highlighting
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){var l=document.querySelector('.nav a[href="#'+e.target.id+'"]');if(l)l.classList.toggle('active',e.isIntersecting)})},{rootMargin:'-40% 0px -55% 0px'});
+  var inView={};
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){inView[e.target.id]=e.isIntersecting;var l=document.querySelector('.nav > a[href="#'+e.target.id+'"]');if(l)l.classList.toggle('active',e.isIntersecting)});
+    dds.forEach(function(d){var on=d.getAttribute('data-sections').split(' ').some(function(id){return inView[id]});d.querySelector('.dd-btn').classList.toggle('active',on)});
+  },{rootMargin:'-40% 0px -55% 0px'});
   document.querySelectorAll('main section[id]').forEach(function(s){spy.observe(s)});
 
   // gentle parallax on large photos
